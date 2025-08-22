@@ -12,7 +12,8 @@ public class PessoaDAO {
         String sql = "CREATE TABLE IF NOT EXISTS pessoas (" +
                 "id SERIAL PRIMARY KEY, " +
                 "nome VARCHAR(100) NOT NULL, " +
-                "idade INTEGER NOT NULL)";
+                "idade INTEGER NOT NULL)" +
+                "sobre_nome VARCHAR(100), ";
 
         try (Connection conn = ConnectionFactory.getConnection();
                 Statement stmt = conn.createStatement()) {
@@ -24,13 +25,14 @@ public class PessoaDAO {
     }
 
     public void inserir(Pessoa pessoa) {
-        String sql = "INSERT INTO pessoas (nome, idade) VALUES (?, ?)";
+        String sql = "INSERT INTO pessoas (nome, idade, sobre_nome) VALUES (?, ?, ?)";
 
         try (Connection conn = ConnectionFactory.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, pessoa.getNome());
             pstmt.setInt(2, pessoa.getIdade());
+            pstmt.setString(3, pessoa.getSobreNome());
             pstmt.executeUpdate();
 
         } catch (SQLException e) {
@@ -51,6 +53,7 @@ public class PessoaDAO {
                 pessoa.setId(rs.getInt("id"));
                 pessoa.setNome(rs.getString("nome"));
                 pessoa.setIdade(rs.getInt("idade"));
+                pessoa.setSobreNome(rs.getString("sobre_nome"));
                 pessoas.add(pessoa);
             }
 
@@ -76,6 +79,7 @@ public class PessoaDAO {
                 pessoa.setId(rs.getInt("id"));
                 pessoa.setNome(rs.getString("nome"));
                 pessoa.setIdade(rs.getInt("idade"));
+                pessoa.setSobreNome(rs.getString("sobre_nome"));
                 pessoas.add(pessoa);
             }
 

@@ -12,8 +12,8 @@ public class PessoaService {
         pessoaDAO.criarTabela();
     }
 
-    public void adicionarPessoa(String nome, int idade) {
-        Pessoa pessoa = new Pessoa(nome, idade);
+    public void adicionarPessoa(String nome, int idade, String sobreNome) {
+        Pessoa pessoa = new Pessoa(nome, idade, sobreNome);
         pessoaDAO.inserir(pessoa);
         System.out.println("Pessoa adicionada com sucesso!");
     }

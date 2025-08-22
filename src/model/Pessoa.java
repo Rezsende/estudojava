@@ -4,19 +4,22 @@ public class Pessoa {
     private int id;
     private String nome;
     private int idade;
+    private String sobreNome;
 
     public Pessoa() {
     }
 
-    public Pessoa(String nome, int idade) {
+    public Pessoa(String nome, int idade, String sobreNome) {
         this.nome = nome;
         this.idade = idade;
+        this.sobreNome = sobreNome;
     }
 
-    public Pessoa(int id, String nome, int idade) {
+    public Pessoa(int id, String nome, int idade, String sobreNome) {
         this.id = id;
         this.nome = nome;
         this.idade = idade;
+        this.sobreNome = sobreNome;
     }
 
     public int getId() {
@@ -33,6 +36,14 @@ public class Pessoa {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public String getSobreNome() {
+        return sobreNome;
+    }
+
+    public void setSobreNome(String sobreNome) {
+        this.sobreNome = sobreNome;
     }
 
     public int getIdade() {

@@ -24,10 +24,15 @@ public class Main {
                 case 1:
                     System.out.print("Nome: ");
                     String nome = scanner.nextLine();
+
                     System.out.print("Idade: ");
                     int idade = scanner.nextInt();
                     scanner.nextLine();
-                    pessoaService.adicionarPessoa(nome, idade);
+
+                    System.out.print("Sobre Nome: ");
+                    String sobreNome = scanner.nextLine();
+
+                    pessoaService.adicionarPessoa(nome, idade, sobreNome);
                     break;
                 case 2:
                     pessoaService.listarPessoas();
